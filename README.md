@@ -163,7 +163,7 @@ git init
 git add .
 git commit -m "Initial commit - Community Food Sharing DBMS"
 git branch -M main
-git remote add origin 
+git remote add origin https://github.com/PES2UG23AM031/community-food-sharing-system.git
 git push -u origin main
 ```
 
