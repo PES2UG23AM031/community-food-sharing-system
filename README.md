@@ -1,177 +1,185 @@
-# 🍲 Community Food Sharing System – Database Management System
+# 🌍 Community Food Sharing System
 
 ## 📘 Project Overview
-The **Community Food Sharing DBMS** is a database-driven system designed to streamline food-sharing activities between **donors, communities, and receiver institutions**.  
-It maintains detailed records of users, donations, food items, locations, and community events — promoting efficient management of surplus food and helping reduce waste.
-
----
-
-## 🧩 Key Features
-- 👥 **User Management:** Handles user profiles, referrals, and authentication.  
-- 🏘️ **Community Roles:** Organizes users into donor or receiver communities.  
-- 🍱 **Food Inventory:** Tracks food types, quantities, and expiry dates.  
-- 📦 **Donations & Requests:** Monitors donation and request workflows with approval status.  
-- 📍 **Location-Based Tracking:** Associates donations and events with specific cities.  
-- 🎉 **Event Management:** Manages community food drives and distribution events.  
-- ⭐ **Feedback System:** Collects feedback and ratings for communities.  
-- 🔐 **Security:** Password-based user authentication and referential integrity enforced.
-
----
-
-## 🗂️ Project Structure
-```
-📁 community-food-sharing-dbms/
-│
-├── 📄 COMMUNITY_DATABASE updated.sql          # Database schema (tables, constraints, keys)
-├── 📄 community food sharing_tuples(updated).sql   # Sample data (INSERT statements)
-├── 📦 community.zip                            # Optional: frontend/backend implementation
-│
-└── 📄 README.md                                # Project documentation
-```
-
----
-
-## 🧱 Database Schema
-
-| Table Name | Description |
-|-------------|-------------|
-| `User` | Stores user details with referral relationships |
-| `Community` | Defines donor and receiver communities |
-| `Feedback` | Stores user ratings and comments |
-| `Request` | Manages food requests and approval status |
-| `Location` | City and pin details |
-| `Event` | Food sharing events with descriptions and locations |
-| `FoodItem` | Available food items with quantity and expiry date |
-| `Donation` | Donation records with user and location mapping |
-| `BelongsTo` | Links users to their communities |
-| `UserPhone` | Supports multiple contact numbers per user |
-| `Donates` | Tracks donations made by users |
-| `EventFoodItemAssociation` | Connects events, food items, and communities |
-| `FeedbackLog` | Maintains logs of deleted feedback |
-| `UserAuth` | Handles password security for users |
-
----
-
-## 🧾 SQL Setup Instructions
-
-### Step 1: Create the Database
-```sql
-source COMMUNITY_DATABASE updated.sql;
-```
-
-This command will:
-- Create the database `CommunityFoodSharing`
-- Build all tables, relationships, and constraints
-
-### Step 2: Insert Sample Data
-```sql
-source community food sharing_tuples(updated).sql;
-```
-
-This will populate tables with example data (users, communities, food items, donations, etc.).
-
-### Step 3: Verify Database
-```sql
-USE CommunityFoodSharing;
-SHOW TABLES;
-SELECT * FROM User;
-```
-
----
-
-## 🧰 Tools & Technologies
-
-| Category | Tools Used |
-|-----------|-------------|
-| **Database** | MySQL / MariaDB |
-| **Backend (if applicable)** | PHP / Flask / Node.js |
-| **Frontend (optional)** | HTML, CSS, JavaScript |
-| **Version Control** | Git & GitHub |
-| **Database Client** | MySQL Workbench / phpMyAdmin |
-
----
-
-## 🚀 How to Run the Project
-
-1. Open **MySQL Workbench** or the **Command Line Client**.  
-2. Create and use the database:
-   ```sql
-   CREATE DATABASE CommunityFoodSharing;
-   USE CommunityFoodSharing;
-   ```
-3. Import both `.sql` files in order:
-   - `COMMUNITY_DATABASE updated.sql`
-   - `community food sharing_tuples(updated).sql`
-4. Test the setup:
-   ```sql
-   SELECT * FROM Donation WHERE Status = 'Approved';
-   ```
-
----
-
-## 🧮 Example Queries
-```sql
--- List all approved donations
-SELECT * FROM Donation WHERE Status = 'Approved';
-
--- Show upcoming events by city
-SELECT E.Name, E.Date, L.City
-FROM Event E
-JOIN Location L ON E.Loc_ID = L.Loc_ID
-ORDER BY E.Date;
-
--- Average rating for each community
-SELECT C.Name, AVG(F.Rating) AS AvgRating
-FROM Feedback F
-JOIN Community C ON F.C_ID = C.C_ID
-GROUP BY C.C_ID;
-```
-
----
-
-## 📊 ER Model Summary
-**Main Entities:**
-- User ↔ Community (BelongsTo)
-- User ↔ Donation ↔ Location
-- Community ↔ Event ↔ FoodItem
-- Feedback and Request linked to both User and Community
-
-*(Add ER diagram image here if you have one)*
-
----
-
-## 📈 Future Enhancements
-- 🌐 Add web-based user interface  
-- 🤖 Integrate AI-based food redistribution recommendations  
-- 📱 SMS/Email alerts for event updates  
-- 📊 Admin dashboard for monitoring donations and requests  
+The **Community Food Sharing System** is a **web-based application** designed to reduce food wastage by connecting **food donors** (communities) with **receivers** (institutions, NGOs, shelters, etc.).  
+It provides a secure and transparent platform for sharing surplus food and ensuring it reaches people in need efficiently.
 
 ---
 
 ## 👩‍💻 Team Members
-- **Sanjana N**  
-- *(Add other team members if applicable)*  
+| Name | SRN |
+|------|-----|
+| **Divya G** | PES2UG23AM033 |
+| **Sanjana N** | PES2UG23AM031 |
 
 ---
 
-## 🧾 Git Setup Guide (Optional)
+## 🧾 Abstract
+This system connects food donors with receivers in real time. Donors upload food details (quantity, type, expiry date), and receivers can request what they need.  
+A **Flask-based web interface** ensures smooth user interaction, while the **MySQL database** manages all user, donation, and feedback data.
 
-If you’re uploading this project to GitHub:
+### Key Features:
+- Prevents entry of expired food using database **triggers**  
+- Role-based access for **Donor**, **Receiver**, and **Admin**  
+- Secure authentication using **bcrypt** password hashing  
+- Automated validation via **stored procedures and functions**  
+- Real-time request and donation tracking  
 
-```bash
-git init
-git add .
-git commit -m "Initial commit - Community Food Sharing DBMS"
-git branch -M main
-git remote add origin https://github.com/PES2UG23AM031/community-food-sharing-system.git
-git push -u origin main
+---
+
+## 🎯 Purpose
+To provide a **digital platform** that bridges the gap between food donors and receivers, ensuring that surplus food is utilized effectively and food wastage is minimized.
+
+---
+
+## 🔭 Scope
+- Supports **three user roles**: Donor, Receiver, and Admin  
+- Features include:
+  - Food listing & expiry validation  
+  - Food request and approval workflow  
+  - Feedback system with trigger-based logging  
+  - Admin dashboard for monitoring donations, users, and feedback  
+
+---
+
+## ⚙️ Functional Requirements
+
+| Functionality | Description |
+|----------------|-------------|
+| **User Signup** | Role-based registration for Donor/Receiver |
+| **Secure Login** | Authentication using phone + bcrypt-hashed password |
+| **Add Food** | Donor adds food details with expiry validation |
+| **View Available Food** | Lists all food available for donation |
+| **Request Food** | Receiver requests food items based on availability |
+| **Manage Requests** | Admin manages Pending/Approved/Rejected requests |
+| **My Donations** | Donors view donation history |
+| **Feedback System** | Users can rate and comment |
+| **Feedback Log Trigger** | Stores deleted feedback records |
+| **Password Encryption** | Stored securely using bcrypt |
+| **Duplicate Prevention** | Stored procedure prevents duplicate registrations |
+
+---
+
+## 🧠 Database Design
+
+### 📊 ER Diagram
+Entities include:  
+`User`, `Community`, `FoodItem`, `Donation`, `Request`, `Feedback`, `Location`, `Event`, `BelongsTo`, `Donates`, `UserAuth`, `FeedbackLog`.
+
+### 📋 Relational Schema
+Implemented using **MySQL** with multiple foreign key constraints and validation checks for:
+- Quantity ≥ 0  
+- Valid donation status (`Pending`, `Approved`, `Rejected`)  
+- Rating between 1–5  
+
+---
+
+## 🧩 Database Features
+
+### ✅ Triggers
+- **prevent_expired_food** → Stops insertion of expired food  
+- **log_deleted_feedback** → Stores deleted feedback in backup table  
+- **trg_reduce_food_after_donation** → Auto-reduces stock after donation approval  
+
+### ✅ Functions
+```sql
+CREATE FUNCTION get_user_full_name(uid INT)
+RETURNS VARCHAR(150)
+DETERMINISTIC
+BEGIN
+    DECLARE fullname VARCHAR(150);
+    SELECT CONCAT(Fname, ' ', Lname) INTO fullname FROM User WHERE U_ID = uid;
+    RETURN fullname;
+END;
+```
+
+### ✅ Procedures
+- **update_donation_status** – Updates donation approval state  
+- **register_user** – Handles new user registration and duplicate checks  
+
+---
+
+## 🧱 Tech Stack
+
+| Component | Technology |
+|------------|-------------|
+| **Frontend** | HTML, CSS, Bootstrap, Jinja2 (Flask Templates) |
+| **Backend** | Python (Flask Framework) |
+| **Database** | MySQL |
+| **ORM / Connector** | `mysql-connector-python` |
+| **Security** | bcrypt password hashing |
+| **IDE** | Visual Studio Code |
+| **Browser** | Chrome, Edge |
+
+---
+
+## 🧰 Setup Instructions
+
+1. **Clone this repository**
+   ```bash
+   git clone https://github.com/yourusername/community-food-sharing-system.git
+   cd community-food-sharing-system
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pip install flask mysql-connector-python bcrypt
+   ```
+
+3. **Import Database**
+   - Open MySQL Workbench  
+   - Run the provided `.sql` file to create all tables, triggers, and procedures  
+
+4. **Run the Application**
+   ```bash
+   python app.py
+   ```
+   The app will start at `http://127.0.0.1:5000/`
+
+---
+
+## 🔐 Roles & Access
+
+| Role | Access |
+|------|---------|
+| **Admin** | Manage all users, donations, and feedback |
+| **Donor** | Add food items, track donations |
+| **Receiver** | View available food, request items |
+
+---
+
+## 📊 Sample Queries
+
+### Show Food with Earliest Expiry
+```sql
+SELECT Food_ID, Name, Quantity, ExpDate
+FROM FoodItem
+WHERE ExpDate < (SELECT AVG(ExpDate) FROM FoodItem);
+```
+
+### Count Donations per Community
+```sql
+SELECT c.Name AS Community_Name, COUNT(d.Donation_ID) AS Total_Donations
+FROM Community c
+JOIN BelongsTo b ON c.C_ID = b.C_ID
+JOIN Donation d ON d.U_ID = b.U_ID
+GROUP BY c.C_ID;
 ```
 
 ---
 
-## 📜 License
-This project is **open-source** and can be used for educational or non-commercial purposes.
+## 🧾 License
+This project is developed as part of the **Database Management System Course Project** under **PES University (AIML - A Batch)**.  
+All rights reserved © 2025.
 
 ---
 
-> 💡 *"A small act of sharing can make a big difference in someone’s life."*
+## 🔗 Repository Link
+📎 *Add your GitHub repository URL here*  
+`https://github.com/<your-username>/community-food-sharing-system`
+
+---
+
+## ❤️ Acknowledgements
+Special thanks to **faculty mentors and PESU DBMS Department** for guidance and support throughout the project.
+
