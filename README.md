@@ -176,7 +176,7 @@ All rights reserved © 2025.
 
 ## 🔗 Repository Link
 📎 *Add your GitHub repository URL here*  
-`https://github.com/<your-username>/community-food-sharing-system`
+`https://github.com/PES2UG23AM031/community-food-sharing-system.git`
 
 ---
 
