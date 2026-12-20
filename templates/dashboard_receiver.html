@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, {{ cname }}</h2>
+<div class="cards">
+  <a class="card" href="{{ url_for('available_food') }}">
+    <h3>Available Food</h3>
+    <p>Browse items and request what you need.</p>
+  </a>
+  <a class="card" href="{{ url_for('my_requests') }}">
+    <h3>My Requests</h3>
+    <p>Track all your requests and statuses.</p>
+  </a>
+</div>
+{% endblock %}

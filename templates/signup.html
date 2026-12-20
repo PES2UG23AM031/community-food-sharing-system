@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="auth-card">
+  <h2>Create Account</h2>
+  <form method="post">
+    <div class="grid-2">
+      <div>
+        <label>First Name</label>
+        <input type="text" name="fname" required>
+      </div>
+      <div>
+        <label>Last Name</label>
+        <input type="text" name="lname" required>
+      </div>
+    </div>
+
+    <label>Phone</label>
+    <input type="text" name="phone" required>
+
+    <label>Date of Birth</label>
+    <input type="date" name="dob" required>
+
+    <label>Role</label>
+    <select name="role" required>
+      <option value="donor">Donor / Community</option>
+      <option value="receiver">Receiver / Institution</option>
+    </select>
+
+    <label>Organization Name</label>
+    <input type="text" name="orgname" placeholder="Community / Institution name" required>
+
+    <div class="grid-2">
+      <div>
+        <label>Password</label>
+        <input type="password" name="password" required>
+      </div>
+      <div>
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" required>
+      </div>
+    </div>
+
+    <button type="submit">Create Account</button>
+  </form>
+</section>
+{% endblock %}

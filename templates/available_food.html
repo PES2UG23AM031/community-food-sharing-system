@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Available Food</h2>
+
+{% if foods %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Type</th><th>Qty</th><th>Exp Date</th><th>Community</th>
+      {% if session.get('role') in ['Institution','Admin'] %}<th>Request</th>{% endif %}
+    </tr>
+  </thead>
+  <tbody>
+  {% for f in foods %}
+    <tr>
+      <td>{{ f.Food_ID }}</td>
+      <td>{{ f.Name }}</td>
+      <td>{{ f.Type }}</td>
+      <td>{{ f.Quantity }}</td>
+      <td>{{ f.ExpDate }}</td>
+      <td>{{ f.CommunityName or '—' }}</td>
+      {% if session.get('role') in ['Institution','Admin'] %}
+      <td><a class="btn" href="{{ url_for('request_food', food_id=f.Food_ID) }}">Request</a></td>
+      {% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No food available right now.</p>
+{% endif %}
+{% endblock %}

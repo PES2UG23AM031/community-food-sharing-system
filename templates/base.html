@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Community Food Sharing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🍽️ Community Food Sharing</div>
+    <nav class="menu">
+      {% if session.get('uid') %}
+        {% if session.get('role') == 'Community' %}
+          <a href="{{ url_for('donor_dashboard') }}">Donor Home</a>
+          <a href="{{ url_for('add_food') }}">Add Food</a>
+          <a href="{{ url_for('my_donations') }}">My Donations</a>
+          <a href="{{ url_for('available_food') }}">Available Food</a>
+        {% elif session.get('role') == 'Institution' %}
+          <a href="{{ url_for('receiver_dashboard') }}">Receiver Home</a>
+          <a href="{{ url_for('available_food') }}">Available Food</a>
+          <a href="{{ url_for('my_requests') }}">My Requests</a>
+        {% elif session.get('role') == 'Admin' %}
+          <a href="{{ url_for('admin_dashboard') }}">Admin Home</a>
+          <a href="{{ url_for('manage_users') }}">Manage Users</a>
+          <a href="{{ url_for('available_food') }}">Food</a>
+        {% endif %}
+        <a href="{{ url_for('feedback') }}">Feedback</a>
+        <a href="{{ url_for('logout') }}" class="danger">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('signup') }}">Signup</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-area">
+          {% for cat, msg in messages %}
+            <div class="flash {{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    © {{ 2025 }} Community Food Sharing
+  </footer>
+</body>
+</html>

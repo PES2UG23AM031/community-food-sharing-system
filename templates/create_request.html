@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Food Request</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="form-box">
+    <h2>Create Food Request</h2>
+    <form method="POST">
+      <label>Food ID</label>
+      <input type="number" name="food_id" required>
+
+      <label>Quantity</label>
+      <input type="number" name="quantity" min="1" required>
+
+      <button type="submit">Request</button>
+    </form>
+  </div>
+</body>
+</html>

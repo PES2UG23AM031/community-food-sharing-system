@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Requests</h2>
+{% if requests %}
+<table class="table">
+  <thead>
+    <tr><th>Rq_ID</th><th>Date</th><th>Food</th><th>Qty</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+  {% for r in requests %}
+    <tr>
+      <td>{{ r.Rq_ID }}</td>
+      <td>{{ r.Date }}</td>
+      <td>{{ r.FoodName or '—' }}</td>
+      <td>{{ r.Quantity or '—' }}</td>
+      <td>{{ r.Status }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No requests yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Donations</h2>
+{% if donations %}
+<table class="table">
+  <thead>
+    <tr><th>Donation ID</th><th>Loc ID</th><th>Date</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+  {% for d in donations %}
+    <tr>
+      <td>{{ d.Donation_ID }}</td>
+      <td>{{ d.Loc_ID }}</td>
+      <td>{{ d.Date }}</td>
+      <td>{{ d.Status }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>You have not made any donations yet.</p>
+{% endif %}
+{% endblock %}

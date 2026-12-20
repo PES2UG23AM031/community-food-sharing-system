@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, {{ cname }}</h2>
+<div class="cards">
+  <a class="card" href="{{ url_for('add_food') }}">
+    <h3>+ Add Food</h3>
+    <p>Add new food items to your inventory.</p>
+  </a>
+  <a class="card" href="{{ url_for('my_donations') }}">
+    <h3>My Donations</h3>
+    <p>View your donation history and status.</p>
+  </a>
+  <a class="card" href="{{ url_for('available_food') }}">
+    <h3>Available Food</h3>
+    <p>See published items across communities.</p>
+  </a>
+</div>
+{% endblock %}

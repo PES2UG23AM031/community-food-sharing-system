@@ -1,0 +1,64 @@
+:root{
+  --bg:#0f172a;        /* slate-900 */
+  --card:#111827;      /* gray-900 */
+  --muted:#94a3b8;     /* slate-400 */
+  --text:#e5e7eb;      /* gray-200 */
+  --accent:#22c55e;    /* green-500 */
+  --danger:#ef4444;    /* red-500 */
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu;
+  background:linear-gradient(180deg,#0b1225,#0f172a 40%,#0b1225 100%);
+  color:var(--text);
+}
+.container{max-width:1100px;margin:30px auto;padding:0 16px}
+.topbar{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;background:#0b1225;border-bottom:1px solid #1f2937
+}
+.brand{font-weight:700}
+.menu a{
+  color:var(--text);text-decoration:none;margin:0 10px;opacity:.9
+}
+.menu a:hover{opacity:1}
+.menu a.danger{color:var(--danger)}
+
+.flash-area{margin:16px 0}
+.flash{padding:10px 12px;border-radius:8px;margin-bottom:8px}
+.flash.success{background:#134e4a}
+.flash.warning{background:#4f46e5}
+.flash.danger{background:#7f1d1d}
+.flash.info{background:#1f2937}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card, .auth-card, .form, .table, .hero, .inline{
+  background:var(--card);border:1px solid #1f2937;border-radius:14px;
+  padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.25)
+}
+.card h3{margin:0 0 6px}
+.card p{margin:0;color:var(--muted)}
+
+.auth-card{max-width:520px;margin:40px auto}
+label{display:block;margin:10px 0 6px;color:var(--muted)}
+input, select, textarea{
+  width:100%;padding:10px;border-radius:10px;border:1px solid #374151;
+  background:#0b1225;color:var(--text)
+}
+button,.btn{
+  display:inline-block;margin-top:12px;padding:10px 14px;border:0;border-radius:10px;
+  background:var(--accent);color:#052e16;font-weight:700;cursor:pointer;text-decoration:none
+}
+button.danger{background:var(--danger);color:#fff}
+.inline{display:flex;gap:8px;align-items:center}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.table{width:100%;overflow:auto}
+.table table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:10px;border-bottom:1px solid #1f2937;text-align:left}
+
+.footer{
+  margin:40px 0 20px;text-align:center;color:var(--muted)
+}

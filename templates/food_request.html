@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Request Food</h2>
+<div class="card">
+  <p><strong>Community:</strong> {{ info.CommunityName or '—' }}</p>
+  <p><strong>Food:</strong> {{ info.FoodName }}</p>
+  <p><strong>Available:</strong> {{ info.Quantity }}</p>
+  <p><strong>Expiry:</strong> {{ info.ExpDate }}</p>
+</div>
+
+<form method="post" class="form">
+  <label>Quantity to Request</label>
+  <input type="number" name="quantity" min="1" max="{{ info.Quantity }}" required>
+
+  <button type="submit">Submit Request</button>
+</form>
+{% endblock %}

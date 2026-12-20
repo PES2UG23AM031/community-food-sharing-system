@@ -1,185 +1,61 @@
-# 🌍 Community Food Sharing System
+# Community Food Sharing System
 
-## 📘 Project Overview
-The **Community Food Sharing System** is a **web-based application** designed to reduce food wastage by connecting **food donors** (communities) with **receivers** (institutions, NGOs, shelters, etc.).  
-It provides a secure and transparent platform for sharing surplus food and ensuring it reaches people in need efficiently.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-Web_App-000000?logo=flask&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-14_Tables-4479A1?logo=mysql&logoColor=white)
+![Security](https://img.shields.io/badge/Auth-bcrypt-059669)
 
----
+Full-stack web and relational database platform connecting surplus food donors (communities) with receiver institutions (NGOs, shelters, orphanages). Built for **UE22CS351A (DBMS)** at **PES University**.
 
-## 👩‍💻 Team Members
-| Name | SRN |
-|------|-----|
-| **Divya G** | PES2UG23AM033 |
-| **Sanjana N** | PES2UG23AM031 |
+## Key Features
 
----
+- **Normalized 14-Table MySQL Schema** — `User`, `UserAuth`, `UserPhone`, `Community`, `BelongsTo`, `Location`, `Event`, `FoodItem`, `EventFoodItemAssociation`, `Donation`, `Donates`, `Request`, `Feedback`, and `FeedbackLog` with foreign keys, cascading rules, and `CHECK` constraints.
+- **Database Integrity Logic** — **3 triggers** (`prevent_expired_food`, `log_deleted_feedback`, `trg_reduce_food_after_donation`), **2 stored procedures** (`update_donation_status`, `register_user` with duplicate phone protection), and **1 stored function** (`get_user_full_name`).
+- **Role-Based Dashboards** — Tailored interfaces for **Donor**, **Receiver**, and **Admin** roles.
+- **Secure Authentication** — Phone + password login backed by `bcrypt` password hashing and environment-configured secrets.
 
-## 🧾 Abstract
-This system connects food donors with receivers in real time. Donors upload food details (quantity, type, expiry date), and receivers can request what they need.  
-A **Flask-based web interface** ensures smooth user interaction, while the **MySQL database** manages all user, donation, and feedback data.
+## Project Structure
 
-### Key Features:
-- Prevents entry of expired food using database **triggers**  
-- Role-based access for **Donor**, **Receiver**, and **Admin**  
-- Secure authentication using **bcrypt** password hashing  
-- Automated validation via **stored procedures and functions**  
-- Real-time request and donation tracking  
-
----
-
-## 🎯 Purpose
-To provide a **digital platform** that bridges the gap between food donors and receivers, ensuring that surplus food is utilized effectively and food wastage is minimized.
-
----
-
-## 🔭 Scope
-- Supports **three user roles**: Donor, Receiver, and Admin  
-- Features include:
-  - Food listing & expiry validation  
-  - Food request and approval workflow  
-  - Feedback system with trigger-based logging  
-  - Admin dashboard for monitoring donations, users, and feedback  
-
----
-
-## ⚙️ Functional Requirements
-
-| Functionality | Description |
-|----------------|-------------|
-| **User Signup** | Role-based registration for Donor/Receiver |
-| **Secure Login** | Authentication using phone + bcrypt-hashed password |
-| **Add Food** | Donor adds food details with expiry validation |
-| **View Available Food** | Lists all food available for donation |
-| **Request Food** | Receiver requests food items based on availability |
-| **Manage Requests** | Admin manages Pending/Approved/Rejected requests |
-| **My Donations** | Donors view donation history |
-| **Feedback System** | Users can rate and comment |
-| **Feedback Log Trigger** | Stores deleted feedback records |
-| **Password Encryption** | Stored securely using bcrypt |
-| **Duplicate Prevention** | Stored procedure prevents duplicate registrations |
-
----
-
-## 🧠 Database Design
-
-### 📊 ER Diagram
-Entities include:  
-`User`, `Community`, `FoodItem`, `Donation`, `Request`, `Feedback`, `Location`, `Event`, `BelongsTo`, `Donates`, `UserAuth`, `FeedbackLog`.
-
-### 📋 Relational Schema
-Implemented using **MySQL** with multiple foreign key constraints and validation checks for:
-- Quantity ≥ 0  
-- Valid donation status (`Pending`, `Approved`, `Rejected`)  
-- Rating between 1–5  
-
----
-
-## 🧩 Database Features
-
-### ✅ Triggers
-- **prevent_expired_food** → Stops insertion of expired food  
-- **log_deleted_feedback** → Stores deleted feedback in backup table  
-- **trg_reduce_food_after_donation** → Auto-reduces stock after donation approval  
-
-### ✅ Functions
-```sql
-CREATE FUNCTION get_user_full_name(uid INT)
-RETURNS VARCHAR(150)
-DETERMINISTIC
-BEGIN
-    DECLARE fullname VARCHAR(150);
-    SELECT CONCAT(Fname, ' ', Lname) INTO fullname FROM User WHERE U_ID = uid;
-    RETURN fullname;
-END;
+```text
+community-food-sharing-system/
+├── app.py                                 # Flask routes, auth, and role-based dashboards
+├── db/mysql1.py                           # Environment-configured MySQL connector
+├── sql/
+│   ├── 01_schema.sql                      # 14-table DDL + foreign keys & CHECK constraints
+│   ├── 02_seed_data.sql                   # Sample records
+│   └── 03_triggers_procedures_functions.sql  # 3 triggers, 2 procedures, 1 function & queries
+├── templates/                             # Jinja2 role dashboards & CRUD views
+├── static/                                # CSS, JS, and assets
+├── .env.example                           # Required environment variables
+└── requirements.txt
 ```
 
-### ✅ Procedures
-- **update_donation_status** – Updates donation approval state  
-- **register_user** – Handles new user registration and duplicate checks  
+## Quick Start
 
----
+1. **Create and load the MySQL database**
 
-## 🧱 Tech Stack
-
-| Component | Technology |
-|------------|-------------|
-| **Frontend** | HTML, CSS, Bootstrap, Jinja2 (Flask Templates) |
-| **Backend** | Python (Flask Framework) |
-| **Database** | MySQL |
-| **ORM / Connector** | `mysql-connector-python` |
-| **Security** | bcrypt password hashing |
-| **IDE** | Visual Studio Code |
-| **Browser** | Chrome, Edge |
-
----
-
-## 🧰 Setup Instructions
-
-1. **Clone this repository**
    ```bash
-   git clone https://github.com/yourusername/community-food-sharing-system.git
-   cd community-food-sharing-system
+   mysql -u root -p -e "CREATE DATABASE CommunityFoodSharing;"
+   mysql -u root -p CommunityFoodSharing < sql/01_schema.sql
+   mysql -u root -p CommunityFoodSharing < sql/02_seed_data.sql
+   mysql -u root -p CommunityFoodSharing < sql/03_triggers_procedures_functions.sql
    ```
 
-2. **Install dependencies**
+2. **Configure environment variables**
+
    ```bash
-   pip install flask mysql-connector-python bcrypt
+   cp .env.example .env
+   # Update DB_USER, DB_PASS, DB_NAME, and SECRET_KEY in .env
    ```
 
-3. **Import Database**
-   - Open MySQL Workbench  
-   - Run the provided `.sql` file to create all tables, triggers, and procedures  
+3. **Install dependencies and run**
 
-4. **Run the Application**
    ```bash
+   pip install -r requirements.txt
    python app.py
    ```
-   The app will start at `http://127.0.0.1:5000/`
 
----
+## Team (PES University)
 
-## 🔐 Roles & Access
-
-| Role | Access |
-|------|---------|
-| **Admin** | Manage all users, donations, and feedback |
-| **Donor** | Add food items, track donations |
-| **Receiver** | View available food, request items |
-
----
-
-## 📊 Sample Queries
-
-### Show Food with Earliest Expiry
-```sql
-SELECT Food_ID, Name, Quantity, ExpDate
-FROM FoodItem
-WHERE ExpDate < (SELECT AVG(ExpDate) FROM FoodItem);
-```
-
-### Count Donations per Community
-```sql
-SELECT c.Name AS Community_Name, COUNT(d.Donation_ID) AS Total_Donations
-FROM Community c
-JOIN BelongsTo b ON c.C_ID = b.C_ID
-JOIN Donation d ON d.U_ID = b.U_ID
-GROUP BY c.C_ID;
-```
-
----
-
-## 🧾 License
-This project is developed as part of the **Database Management System Course Project** under **PES University (AIML - A Batch)**.  
-All rights reserved © 2025.
-
----
-
-## 🔗 Repository Link
-📎 *Add your GitHub repository URL here*  
-`https://github.com/PES2UG23AM031/community-food-sharing-system.git`
-
----
-
-## ❤️ Acknowledgements
-Special thanks to **faculty mentors and PESU DBMS Department** for guidance and support throughout the project.
-
+- **Sanjana N** (`PES2UG23AM031`)
+- **Divya G** (`PES2UG23AM033`)

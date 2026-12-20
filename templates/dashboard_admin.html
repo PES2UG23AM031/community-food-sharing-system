@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<h3>All Donations</h3>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Donation ID</th>
+      <th>U_ID</th>
+      <th>Loc ID</th>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Update</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in donations %}
+      <tr>
+        <td>{{ d.Donation_ID }}</td>
+        <td>{{ d.U_ID }}</td>
+        <td>{{ d.Loc_ID }}</td>
+        <td>{{ d.Date }}</td>
+        <td>{{ d.Status }}</td>
+        <td>
+          <form method="post" class="inline">
+            <input type="hidden" name="donation_id" value="{{ d.Donation_ID }}">
+            <input type="hidden" name="u_id" value="{{ d.U_ID }}">
+            <input type="hidden" name="loc_id" value="{{ d.Loc_ID }}">
+            <select name="status" required>
+              <option value="Pending"   {% if d.Status=='Pending' %}selected{% endif %}>Pending</option>
+              <option value="Approved"  {% if d.Status=='Approved' %}selected{% endif %}>Approved</option>
+              <option value="Rejected"  {% if d.Status=='Rejected' %}selected{% endif %}>Rejected</option>
+            </select>
+            <button type="submit">Save</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="cards">
+  <a class="card" href="{{ url_for('manage_users') }}">
+    <h3>Manage Users</h3>
+    <p>View / Delete users; roles are shown.</p>
+  </a>
+</div>
+{% endblock %}

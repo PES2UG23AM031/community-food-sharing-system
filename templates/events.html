@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Events</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="table-box">
+    <h2>Community Events</h2>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Date</th>
+        <th>Description</th>
+      </tr>
+      {% for e in events %}
+      <tr>
+        <td>{{ e.Eno }}</td>
+        <td>{{ e.Name }}</td>
+        <td>{{ e.Date }}</td>
+        <td>{{ e.Description }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>

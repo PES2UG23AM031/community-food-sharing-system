@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Users</h2>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>U_ID</th>
+      <th>Name</th>
+      <th>Phone</th>
+      <th>DOB</th>
+      <th>Role</th>
+      <th>Organization</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.U_ID }}</td>
+      <td>{{ u.Fname }} {{ u.Lname }}</td>
+      <td>{{ u.Phone }}</td>
+      <td>{{ u.DOB }}</td>
+      <td>{{ u.Role }}</td>
+      <td>{{ u.Org }}</td>
+      <td>
+        {% if u.Role != 'Admin' %}
+        <form method="post" action="{{ url_for('delete_user', uid=u.U_ID) }}" onsubmit="return confirm('Delete this user?');">
+          <button type="submit" class="danger">Delete</button>
+        </form>
+        {% else %}
+          —
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
